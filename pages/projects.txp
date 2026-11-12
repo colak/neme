@@ -343,7 +343,7 @@
 
 <txp:article form="">
 <aside>
-<figure itemscope itemtype="http://schema.org/ImageObject" class="">
+<figure itemscope itemtype="http://schema.org/ImageObject" class="grid_6">
 <txp:if_custom_field name="img2">
 <txp:images limit="1" sort="rand()" id='<txp:custom_field name="img2" />' break="">
 <txp:thumbnail class="ds noprint nosmall" loading="lazy" /></txp:images>
