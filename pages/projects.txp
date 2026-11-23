@@ -204,8 +204,8 @@
 <aside>
 <figure itemscope itemtype="http://schema.org/ImageObject" class="grid_6 nosmall noprint"><txp:images category='<txp:category_list type="image" parent=''<txp:if_category><txp:category /><txp:else />events</txp:if_category>'' break=","><txp:category type="image" /></txp:category_list>' sort="rand()" limit="1"><txp:thumbnail class="ds noprint" loading="lazy" /></txp:images></figure>
 
-<figure itemscope itemtype="http://schema.org/ImageObject" class="grid_18 slides noprint">
-<txp:images category='<txp:category_list type="image" parent=''<txp:if_category><txp:category /><txp:else />events</txp:if_category>'' break=","><txp:category type="image" /></txp:category_list>' sort="rand()" limit="8" wraptag="ul" class="carousel" break="li"><txp:image loading="lazy" /></txp:images></figure>
+<figure itemscope itemtype="http://schema.org/ImageObject" class="grid_18 slides noprint" tabindex="0" role="region" aria-label="Featured Image Gallery">
+<txp:images category='<txp:category_list type="image" parent=''<txp:if_category><txp:category /><txp:else />events</txp:if_category>'' break=","><txp:category type="image" /></txp:category_list>' sort="rand()" limit="8" wraptag="ul" class="carousel" break="li"><txp:if_first_image><txp:image loading="eager" class="noprint" /><txp:else /><txp:image loading="lazy" class="noprint" /></txp:if_first_image></txp:images></figure>
 </aside>
 </txp:article>
 
@@ -352,7 +352,7 @@
 </txp:if_custom_field>
 </figure>
 <txp:variable name="aimg" value='<txp:custom_field name="img_main" />' /><txp:if_variable name="aimg" not><txp:else />
-<figure itemscope itemtype="http://schema.org/ImageObject" class="grid_18 slides noprint"><txp:images id='<txp:variable name="aimg" />' sort="rand()" limit="8" wraptag="ul" class="carousel" break="li"><txp:image loading="lazy" class="noprint" /></txp:images></figure>
+<figure itemscope itemtype="http://schema.org/ImageObject" class="grid_18 slides noprint"><txp:images id='<txp:variable name="aimg" />' sort="rand()" limit="8" wraptag="ul" class="carousel" break="li"><txp:if_first_image><txp:image loading="eager" class="noprint" /><txp:else /><txp:image loading="lazy" class="noprint" /></txp:if_first_image></txp:images></figure>
 </txp:if_variable>
 </aside>
 <div class="clear">&nbsp;</div>
