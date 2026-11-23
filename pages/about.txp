@@ -193,9 +193,8 @@
 </txp:images>
 </txp:if_custom_field></figure>
 
-<figure itemscope itemtype="http://schema.org/ImageObject" class="grid_18 slides noprint">
-<txp:images category="promote" wraptag="ul" class="carousel noprint" break="li" sort="rand()" limit="8">
-<txp:image loading="lazy" /></txp:images></figure> 
+<figure itemscope itemtype="http://schema.org/ImageObject" class="grid_18 slides noprint" tabindex="0" role="region" aria-label="Featured Image Gallery">
+<txp:images category="promote" wraptag="ul" class="carousel noprint" break="li" sort="rand()" limit="8"><txp:if_first_image><txp:image loading="eager" /><txp:else /><txp:image loading="lazy" /></txp:if_first_image></txp:images></figure> 
 
 <div class="clear">&nbsp;</div>
 <div class="clear">&nbsp;</div>
@@ -263,7 +262,7 @@ Cyprus</p></address>
 <txp:article_custom id='<txp:article_id />'><txp:if_custom_field name="img2"><figure itemscope itemtype="http://schema.org/ImageObject" class="grid_6 nosmall noprint">
 <txp:images id='<txp:custom_field name="img2"/>' wraptag="" class="nosmall" break="" sort="rand()" limit="1"><txp:thumbnail loading="lazy" /></txp:images></figure></txp:if_custom_field></txp:article_custom>
 
-<txp:article_custom id='<txp:article_id />'><txp:if_custom_field name="img_main"><figure itemscope itemtype="http://schema.org/ImageObject" class="grid_18 slides noprint"><txp:images id='<txp:custom_field name="img_main"/>' wraptag="ul" class="carousel" break="li" sort="rand()" limit="8"><txp:image loading="lazy" /></txp:images></figure></txp:if_custom_field></txp:article_custom>
+<txp:article_custom id='<txp:article_id />'><txp:if_custom_field name="img_main"><figure itemscope itemtype="http://schema.org/ImageObject" class="grid_18 slides noprint" tabindex="0" role="region" aria-label="Featured Image Gallery"><txp:images id='<txp:custom_field name="img_main"/>' wraptag="ul" class="carousel" break="li" sort="rand()" limit="8"><txp:if_first_image><txp:image loading="eager" /><txp:else /><txp:image loading="lazy" /></txp:if_first_image></txp:images></figure></txp:if_custom_field></txp:article_custom>
 <div class="clear">&nbsp;</div>
 
 <article class="grid_18" role="main">
