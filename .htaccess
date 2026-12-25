@@ -104,6 +104,7 @@ RewriteRule ^llm-extended\.txt$ /?f=llm-extended [L,QSA]
 
 # redirects old urls to new urls
 RewriteEngine On
+RewriteRule ^/?350/norwich-international-animation-festival-2006 https://www.neme.org/blog/norwich-international-animation-festival-2006  [R=301,L]
 RewriteRule ^robots\.txt$ /themes/neme960_v6/forms/txt/robots.txt [L]
 RewriteRule ^humans\.txt$ /themes/neme960_v6/forms/txt/humans.txt [L]
 RewriteRule ^llm\.txt$ /themes/neme960_v6/forms/txt/llm.txt [L]
@@ -132,7 +133,7 @@ RewriteRule ^texts/open-city-stepping-in-from-the-edge/?$ /texts/open-city [R=30
 RewriteRule ^texts/istanbul-biennial-10-nightcomers/?$ /blog/istanbul-biennial-10-nightcomers [R=301,L]
 RewriteRule ^texts/roc-14/?$ /blog/roc-14 [R=301,L]
 RewriteRule ^571/preserving-new-media\.html/?$ /texts/preserving-new-media [R=301,L]
-RewriteRule ^texts/(open-city-stepping-in-from-the-edge|istanbul-biennial-10-nightcomers|roc-14|qed-saturday-12-october-2013|tive-2008|dok-leipzig-2010|performa-11|lisbon-architecture-triennale|female-shorts|idensitat-07|biacs2|24th-ube-biennale|untitled12th-istanbul-biennial-2011|tampere-xxxviii|facade-window-project|electric-renaissance-2005call|the-united-nations-plaza)/?$ /blog/$1 [R=301,L]
+RewriteRule ^texts/istanbul-biennial-10-nightcomers|roc-14|qed-saturday-12-october-2013|tive-2008|dok-leipzig-2010|performa-11|lisbon-architecture-triennale|female-shorts|idensitat-07|biacs2|24th-ube-biennale|untitled12th-istanbul-biennial-2011|tampere-xxxviii|facade-window-project|electric-renaissance-2005call|the-united-nations-plaza)/?$ /blog/$1 [R=301,L]
 # Final catch-all for any URLs not matched (optional)
 # RewriteRule ^.*$ / [R=301,L]
 
