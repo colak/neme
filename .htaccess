@@ -97,8 +97,6 @@ Deny from 82.80.230.228
   # --- 3. Legacy URL 301 Redirects ---
   # General & Domain Redirects
   RewriteRule ^main/?(.*)$ /$1 [R=301,L]
-  RewriteRule ^forum(/.*)?$ - [G,L]
-  RewriteRule ^reblog/out(/.*)?$ - [G,L]
   RewriteRule ^respublika/?$ /projects/respublika/ [R=301,L]
 
   # Consolidated Archives, Calls & Categories
@@ -151,6 +149,11 @@ Deny from 82.80.230.228
 
   # Consolidated Texts -> Blog Migrations
   RewriteRule ^texts/(istanbul-biennial-10-nightcomers|roc-14|qed-saturday-12-october-2013|tive-2008|dok-leipzig-2010|performa-11|lisbon-architecture-triennale|female-shorts|idensitat-07|biacs2|24th-ube-biennale|untitled12th-istanbul-biennial-2011|tampere-xxxviii|facade-window-project|electric-renaissance-2005call|the-united-nations-plaza|1st-athens-video-art-festival-call-for-entries)/?$ /blog/$1?redirected=1 [R=301,L]
+
+
+  # Flag deleted paths instead of killing the request at Apache
+  RewriteRule ^forum(/.*)?$ - [E=GONE:1]
+  RewriteRule ^reblog/out(/.*)?$ - [E=GONE:1]
 
   # --- 4. Textpattern CMS Clean URLs ---
   RewriteRule ^sitemap\.xml$ index.php?s=sitemap [L]
