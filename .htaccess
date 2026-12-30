@@ -96,9 +96,9 @@ Deny from 82.80.230.228
 
   # --- 3. Legacy URL 301 Redirects ---
   # General & Domain Redirects
-  RewriteRule ^main/?(.*)$ https://neme.org [R=301,L]
-  RewriteRule ^forum/?(.*)$ http://neme.org [R=301,L]
-  RewriteRule ^reblog/out/?$ https://neme.org [R=301,L]
+  RewriteRule ^main/?(.*)$ /$1 [R=301,L]
+  RewriteRule ^forum(/.*)?$ - [G,L]
+  RewriteRule ^reblog/out(/.*)?$ - [G,L]
   RewriteRule ^respublika/?$ /projects/respublika/ [R=301,L]
 
   # Consolidated Archives, Calls & Categories
