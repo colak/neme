@@ -1,317 +1,167 @@
 #neme2
 
-#php versions
-#<FilesMatch \.php$>
-#SetHandler php55-fcgi
-#SetHandler php56-fcgi
-#SetHandler php70-cgi
-#SetHandler php72-cgi
-#SetHandler php74-cgi
-#SetHandler php80-cgi
-#</FilesMatch>
-
-
-#php versions
-#AddHandler fcgid-script .php 
-#FCGIWrapper "/dh/cgi-system/php74.cgi" .php
-#FCGIWrapper "/dh/cgi-system/php80.cgi" .php
-
 <IfModule mod_headers.c>
-# SecFilterEngine Off
-# SecFilterScanPOST Off
   Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
   Header set X-XSS-Protection "1; mode=block"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set X-Content-Type-Options "nosniff"
   Header set Permissions-Policy "accelerometer=(), ambient-light-sensor=(), autoplay=(), battery=(), browsing-topics=(), camera=(self), display-capture=(), fullscreen=(self '*.vimeo.com' '*.youtube.com'), geolocation=(), gyroscope=(), idle-detection=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), screen-wake-lock=(), speaker-selection=(), sync-xhr=(self), usb=(), xr-spatial-tracking=()"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header set Content-Security-Policy: "default-src 'self' data: 'unsafe-inline' 'unsafe-eval' https://a.sa.a-sea-change.net/latest.js; font-src 'self'; manifest-src 'self'; object-src 'none'; img-src 'self' data: 'unsafe-inline' 'unsafe-eval' *.vimeo.com *.youtube.com *.ytimg.com *.youtube-nocookie.com *.vimeocdn.com https://a.sa.a-sea-change.net/simple.gif; frame-src 'self' data: *.vimeo.com *.youtube.com *.ytimg.com *.youtube-nocookie.com *.vimeocdn.com;"
-# Header set Expect-CT: max-age=86400,enforce
-# Header set Referrer-Policy "same-origin"
-# Header set Feature-Policy "geolocation 'self'; vibrate 'none'"
+  Header set Content-Security-Policy "default-src 'self' data: 'unsafe-inline' 'unsafe-eval' https://a-sea-change.net; font-src 'self'; manifest-src 'self'; object-src 'none'; img-src 'self' data: 'unsafe-inline' 'unsafe-eval' *.vimeo.com *.youtube.com *.ytimg.com *.youtube-nocookie.com *.vimeocdn.com https://a-sea-change.net; frame-src 'self' data: *.vimeo.com *.youtube.com *.ytimg.com *.youtube-nocookie.com *.vimeocdn.com;"
+  Header unset Server
 </IfModule>
 
-
-# RewriteMap mapname "dbm:/home/colak/webapps/neme2/map.map"
-
-# compression and cache control
-
+# Compression and Cache Control
 <IfModule mod_deflate.c>
-  # Compress HTML, CSS, JavaScript, Text, XML and fonts
-  AddOutputFilterByType DEFLATE application/javascript
-  AddOutputFilterByType DEFLATE application/rss+xml
-  AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
-  AddOutputFilterByType DEFLATE application/x-font
-  AddOutputFilterByType DEFLATE application/x-font-opentype
-  AddOutputFilterByType DEFLATE application/x-font-otf
-  AddOutputFilterByType DEFLATE application/x-font-truetype
-  AddOutputFilterByType DEFLATE application/x-font-ttf
-  AddOutputFilterByType DEFLATE application/x-javascript
-  AddOutputFilterByType DEFLATE application/xhtml+xml
-  AddOutputFilterByType DEFLATE application/xml
-  AddOutputFilterByType DEFLATE font/opentype
-  AddOutputFilterByType DEFLATE font/otf
-  AddOutputFilterByType DEFLATE font/ttf
-  AddOutputFilterByType DEFLATE image/svg+xml
-  AddOutputFilterByType DEFLATE image/x-icon
-  AddOutputFilterByType DEFLATE text/css
-  AddOutputFilterByType DEFLATE text/html
-  AddOutputFilterByType DEFLATE text/javascript
-  AddOutputFilterByType DEFLATE text/plain
-  AddOutputFilterByType DEFLATE text/xml
-# Remove browser bugs (for really old browsers)
+  AddOutputFilterByType DEFLATE application/javascript application/rss+xml application/vnd.ms-fontobject application/x-font application/x-font-opentype application/x-font-otf application/x-font-truetype application/x-font-ttf application/x-javascript application/xhtml+xml application/xml font/opentype font/otf font/ttf image/svg+xml image/x-icon text/css text/html text/javascript text/plain text/xml
   BrowserMatch ^Mozilla/4 gzip-only-text/html
   BrowserMatch ^Mozilla/4\.0[678] no-gzip
   BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
   Header append Vary User-Agent
 </IfModule>
 
-
 <IfModule mod_expires.c>
-ExpiresActive On
-ExpiresByType image/jpg "access plus 1 year"
-ExpiresByType image/jpeg "access plus 1 year"
-ExpiresByType image/webp "access plus 1 year"
-ExpiresByType image/gif "access plus 1 year"
-ExpiresByType image/png "access plus 1 year"
-ExpiresByType text/css "access plus 1 hour"
-ExpiresByType text/html "access plus 1 month"
-ExpiresByType application/pdf "access plus 1 month"
-ExpiresByType application/javascript "access plus 1 month"
-ExpiresByType application/x-javascript "access plus 1 month"
-ExpiresByType text/javascript "access plus 1 month"
-# ExpiresByType application/x-shockwave-flash "access plus 1 month"
-ExpiresByType image/x-icon "access plus 1 month"
-ExpiresByType image/svg+xml "access 1 month"
-ExpiresByType application/atom+xml "access plus 1 hour"
-ExpiresByType application/rss+xml "access plus 1 hour"
-ExpiresDefault "access plus 1 month"
+  ExpiresActive On
+  ExpiresByType image/jpg "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType text/html "access plus 1 month"
+  ExpiresByType application/pdf "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType application/x-javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType application/atom+xml "access plus 1 hour"
+  ExpiresByType application/rss+xml "access plus 1 hour"
+  ExpiresDefault "access plus 1 month"
 </IfModule>
 
-#RewriteEngine on
-#RewriteCond %{HTTP_HOST} ^neme.org [NC]
-#RewriteRule ^(.*)$ https://www.neme.org/$1 [L,R=301] 
+<IfModule mod_mime.c>
+  AddType image/svg+xml svg svgz
+  AddEncoding gzip svgz
+</IfModule>
 
-RewriteCond %{HTTP_HOST} !^$
-RewriteCond %{HTTP_HOST} !^www\. [NC]
-RewriteCond %{HTTPS}s ^on(s)|
-RewriteRule ^ http%1://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+AddDefaultCharset utf-8
+ServerSignature Off
+Options All -Indexes +FollowSymLinks
 
-
-RewriteEngine On
-
-# --- 1. General & Domain Redirects ---
-RewriteRule ^main/?(.*)$ https://neme.org [R=301,L]
-RewriteRule ^forum/?(.*)$ http://neme.org [R=301,L]
-RewriteRule ^reblog/out/?$ https://neme.org [R=301,L]
-RewriteRule ^respublika/?$ /projects/respublika/ [R=301,L]
-
-# --- 2. Consolidated Archives, Calls & Categories ---
-RewriteRule ^(arts_info|archives\d*|calls?|category/calls)(/.*)?$ /blog/ [R=301,L]
-RewriteRule ^(article|category/(srecko-horvat|jeremy-hight))(/.*)?$ /texts/ [R=301,L]
-RewriteRule ^category/intransition/?$ /projects/in-transition-cyprus-2006?redirected=1 [R=301,L]
-RewriteRule ^category/ideodrome2006/?$ /projects/ideodrome-2006?redirected=1 [R=301,L]
-
-# --- 3. About, NAC & Workshops ---
-RewriteRule ^about/about-neme/?$ /about/ [R=301,L]
-RewriteRule ^nac/(neme-arts-centre)?/?$ /about/neme-arts-centre?redirected=1 [R=301,L]
-RewriteRule ^workshops/?$ /about/workshops?redirected=1 [R=301,L]
-RewriteRule ^projects/workshops/?$ /about/workshops [R=301,L]
-
-# --- 4. Specific Events (Must come BEFORE the general events catch-all) ---
-RewriteRule ^events/my-name-is-janez-jansa/?$ /projects/improper-names [R=301,L]
-RewriteRule ^events/cpt-2019/?$ /projects/hosted/cpt-2019 [R=301,L]
-RewriteRule ^projects/participations/see-you-hear/?$ /projects/hosted/see-you-hear?redirected=1 [R=301,L]
-RewriteRule ^events/(see-you-hear|sublime-internal-subliminal|the-state)/?$ /projects/hosted/$1?redirected=1 [R=301,L]
-
-# State Machines Events
-RewriteRule ^events/(self-as-actor|stateless|diwo-from-the-web-to-the-blockchain|new-imaginaries-for-crypto-design|monitorial-citizen|unbuilding-citizenship|improper-names)/?$ /projects/state-machines/$1?redirected=1 [R=301,L]
-
-# Through the Roadblocks (TTR) Events
-RewriteRule ^events/(ttr2-[\w\-]+|through-the-roadblocks(?:-stage-1)?)/?$ /projects/ttr/$1?redirected=1 [R=301,L]
-
-# --- 5. General Participations, Projects & Events Catch-alls ---
-RewriteRule ^projects/emap/emap/?$ /projects/emap/ [R=301,L]
-RewriteRule ^participations/?(.*)$ /projects/participations/$1 [R=301,L]
-RewriteRule ^events/?(.*)$ /projects/$1 [R=301,L]
-
-# --- 6. Specific Numeric IDs (Must come BEFORE the general numeric catch-all) ---
-RewriteRule ^496/27-bienal-de-sao-paulo/?$ https://neme.org [R=301,L]
-RewriteRule ^1721/pq-2015/?$ /blog/pq-2015?redirected=1 [R=301,L]
-RewriteRule ^671/flashflood-2007/?$ /blog/flashflood-2007?redirected=1 [R=301,L]
-RewriteRule ^250/?$ https://neme.org [R=301,L]
-RewriteRule ^1615/?$ /blog/qed-saturday-12-october-2013?redirected=1 [R=301,L]
-RewriteRule ^571/preserving-new-media\.html$ /texts/preserving-new-media?redirected=1 [R=301,L]
-RewriteRule ^1800/differentiating-between-access-interaction-and-participation.*$ /texts/differentiating-between-access-interaction-and-participation?redirected=1 [R=301,L]
-# RewriteRule ^42/open-city-stepping-in-from-the-edge/?$ /texts/open-city [R=301,L]
-
-# Numeric ID Catch-all
-RewriteRule ^(\d+)/([\w\-]+)/?$ /texts/$2?redirected=1 [R=301,L]
-
-# --- 7. Specific Blog & Texts Migrations ---
-RewriteRule ^blog/newport-beach-film-festival-2009/?$ /blog/nbff-2009?redirected=1 [R=301,L]
-RewriteRule ^blog/jonas-lund-and-elisa-lasowski/?$ /blog/jonas-lund-and-elisa-lasowski-press?redirected=1 [R=301,L]
-RewriteRule ^texts/open-city-stepping-in-from-the-edge/?$ /texts/open-city?redirected=1 [R=301,L]
-RewriteRule ^texts/correlations-of-violence/?$ /blog/correlations-of-violence [R=301,L]
-
-# Consolidated Texts -> Blog Migrations
-RewriteRule ^texts/(istanbul-biennial-10-nightcomers|roc-14|qed-saturday-12-october-2013|tive-2008|dok-leipzig-2010|performa-11|lisbon-architecture-triennale|female-shorts|idensitat-07|biacs2|24th-ube-biennale|untitled12th-istanbul-biennial-2011|tampere-xxxviii|facade-window-project|electric-renaissance-2005call|the-united-nations-plaza|1st-athens-video-art-festival-call-for-entries)/?$ /blog/$1?redirected=1 [R=301,L]
-
-
-
-RewriteEngine on
-#RewriteCond %{HTTP_REFERER} ^http\://.* bit\.ly/2hDdcMe [NC,OR]
-#RewriteCond %{HTTP_REFERER} ^http\://.* bit\.ly/2hsQ0zD [NC,OR]
-#RewriteCond %{HTTP_REFERER} ^http\://.* bit\.ly/2gK7XFW [NC,OR]
-#RewriteCond %{HTTP_REFERER} ^https?://[^/]+\.ru/? [NC,OR]
-#RewriteCond %{HTTP_REFERER} ^https\://.* youtu\.be/3WXr139x1Jw [NC,OR]
-#RewriteCond %{HTTP_REFERER} ^https\://.* kok7\.ru/ [NC,OR]
-#RewriteCond %{HTTP_REFERER} ^https\://.* info-sovety\.ru/ [NC,OR]
-#RewriteCond %{HTTP_REFERER} ^https\://.* man-das\.ru/ [NC,OR]
-RewriteCond %{HTTP_REFERER} ^https?://[^/]+\.best/? [NC]
-RewriteRule .* - [F]
-
-
-#RewriteEngine On
-#RewriteCond %{HTTP_REFERER} .*zzz.com.*$ [NC, OR]
-#RewriteCond %{HTTP_REFERER} .*kwangjubiennale.org.*$ [NC]
-#RewriteRule ^(.*)$ https://www.neme.org/kwangjubiennale.html
-
-RewriteCond %{REQUEST_URI} (bitrix|ckeditor|ckfinder|connector|connectors|wordpress|kcfinder|register|elfinder|trackback|fallback|gastenboek|guestbook|gaestebuch|bigdump|dump|noscript|editor|FileZilla|fckeditor|Tester|uploadTester|wp|wp-admin|rob-chiu|wp-content|webmanage|convert|manage|eshop|jomestate|joomla|templates|tinymce|magmi|login|cms|console|udd|ycportal|cgi|dedecms|phpcms|oecms|CHANGELOG|lazycms|drupal|mail|webmail|dede|utility|wp-login|bbs|utility|convert|xmlrpc|plus) [NC]
-RewriteRule .* http://127.0.0.1/ [R=301,L]
-
-#RewriteCond %{REMOTE_ADDR} 23\.108\.34\.202
-#RewriteRule .* https://www.neme.org/indexthief.htm [R,L]
-
-#Options +FollowSymlinks
-#RewriteEngine on
-#RewriteCond %{REMOTE_HOST} !^23\.108\.34\.202
-#RewriteRule \.html$ /indexthief.htm [R=302,L]
-
-
-Options +FollowSymlinks
-RewriteEngine on
-RewriteCond %{REMOTE_HOST} 1\.215\.226\.190
-RewriteRule .* https://www.neme.org/indexthief.htm [R,L]
-
-#Options +FollowSymlinks
-#RewriteEngine on
-#RewriteCond %{REMOTE_HOST} 84\.109\.137\.242
-#RewriteRule .* https://www.neme.org/indexwhy.htm [R,L]
-
-
-
-RewriteEngine on
-RewriteCond %{REMOTE_ADDR} 104\.227\.54\.177
-RewriteRule $ /jenny.htm [R=301,L]
-
+# Block direct access to sensitive files and IPs
+<FilesMatch "^(\.htaccess|config\.php)$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
 
 Order Deny,Allow
 Deny from 84.109.137.242
 Deny from 82.80.230.228
 
-RewriteEngine on
-# Options +FollowSymlinks
-RewriteCond %{HTTP_REFERER} all-stick\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} altemamarket\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} anti-crisis-seo\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} bez-trusikov\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} bigbangonline\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} buxtome\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} cdamkv\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} cutt\.us [NC,OR]
-RewriteCond %{HTTP_REFERER} danilastroitel\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} ^http?://([^.]+\.)*exaccess\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} ^https?://([^.]+\.)*exaccess\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} freefotogirls\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} greenshop\.su [NC,OR]
-RewriteCond %{HTTP_REFERER} kino-rf\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} link-building-economy\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} livetaiga\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} megagrabber\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} mini-modus\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} mojastopa\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} nashi-devki\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} odinon\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} own-ahrefs\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} pc-lessons\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} pornofoto4ki\.com [NC,OR]
-RewriteCond %{HTTP_REFERER} shopmaybay\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} twitch\.tv [NC,OR]
-RewriteCond %{HTTP_REFERER} xn--d1abj0abs9d\.in\.ua [NC,OR]
-RewriteCond %{HTTP_REFERER} z-audi\.ru [NC,OR]
-RewriteCond %{HTTP_REFERER} zvideos\.ru [NC]
-RewriteRule .* - [F]
-
-#DirectoryIndex index.php index.html
-
-#Options +FollowSymLinks
-#Options -Indexes
-#ErrorDocument 403 default
-
-#RewriteCond %{QUERY_STRING} m=any&q=1
-#RewriteRule - [F]
-
-RewriteCond %{QUERY_STRING} ^m\=any$- [NC]
-RewriteCond %{QUERY_STRING} ^m\=any\&q=1$- [NC]
-RewriteRule ^ - [F]
-
-# turn off ipv6
-#Listen 0.0.0.0:80
-
-
-AddDefaultCharset utf-8
-
 <IfModule mod_rewrite.c>
-	RewriteEngine On
-# RewriteCond %{HTTPS} off
-# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteEngine On
 
-	#RewriteBase /relative/web/path/
-RewriteRule ^sitemap.xml$  index.php?s=sitemap [L]
+  # --- 1. Canonical HTTPS & WWW (Single Hop) ---
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteCond %{HTTP_HOST} !^$
+  RewriteRule ^(.*)$ https://neme.org [R=301,L]
 
-# json
-#	RewriteRule ^feed.json$ ./index.php?kuo_json_feed
-#	RewriteRule ^([\-a-zA-Z0-9]+)-feed.json$ ./index.php?kuo_json_feed=$1
+  # --- 2. Security & Bot Blocks ---
+  # Block hidden dot-files/directories
+  RewriteCond %{SCRIPT_FILENAME} -d [OR]
+  RewriteCond %{SCRIPT_FILENAME} -f
+  RewriteRule "(^|/)\." - [F]
 
-	RewriteCond %{REQUEST_FILENAME} -f [OR]
-	RewriteCond %{REQUEST_FILENAME} -d
-	RewriteRule ^(.+) - [PT,L]
+  # Block bad query strings (fixed syntax & OR flag)
+  RewriteCond %{QUERY_STRING} ^m=any$ [NC,OR]
+  RewriteCond %{QUERY_STRING} ^m=any&q=1$ [NC]
+  RewriteRule ^ - [F]
 
-	RewriteCond %{REQUEST_URI} !=/favicon.ico
-	RewriteRule ^(.*) index.php
+  # Specific IP traps
+  RewriteCond %{REMOTE_HOST} ^1\.215\.226\.190$
+  RewriteRule .* https://neme.org [R=302,L]
 
-	RewriteCond %{HTTP:Authorization}  !^$
-	RewriteRule .* - [E=REMOTE_USER:%{HTTP:Authorization}]
+  RewriteCond %{REMOTE_ADDR} ^104\.227\.54\.177$
+  RewriteRule ^ /jenny.htm [R=301,L]
+
+  # Block known bot/CMS probe paths safely (anchored to start of path)
+  RewriteRule ^(bitrix|ckeditor|ckfinder|connectors?|wordpress|kcfinder|elfinder|trackback|gastenboek|guestbook|gaestebuch|bigdump|FileZilla|fckeditor|wp-admin|wp-content|wp-login|wp-includes|joomla|tinymce|magmi|dedecms|phpcms|oecms|lazycms|drupal|xmlrpc\.php)(/|$) - [F,NC]
+
+  # Spam Referer Blocker
+  RewriteCond %{HTTP_REFERER} ^https?://[^/]+\.best/? [NC,OR]
+  RewriteCond %{HTTP_REFERER} (all-stick\.ru|altemamarket\.ru|anti-crisis-seo\.com|bez-trusikov\.com|bigbangonline\.ru|buxtome\.ru|cdamkv\.ru|cutt\.us|danilastroitel\.ru|exaccess\.com|freefotogirls\.com|greenshop\.su|kino-rf\.ru|link-building-economy\.com|livetaiga\.ru|megagrabber\.ru|mini-modus\.ru|mojastopa\.ru|nashi-devki\.com|odinon\.ru|own-ahrefs\.com|pc-lessons\.ru|pornofoto4ki\.com|shopmaybay\.ru|twitch\.tv|xn--d1abj0abs9d\.in\.ua|z-audi\.ru|zvideos\.ru) [NC]
+  RewriteRule .* - [F]
+
+  # --- 3. Legacy URL 301 Redirects ---
+  # General & Domain Redirects
+  RewriteRule ^main/?(.*)$ https://neme.org [R=301,L]
+  RewriteRule ^forum/?(.*)$ http://neme.org [R=301,L]
+  RewriteRule ^reblog/out/?$ https://neme.org [R=301,L]
+  RewriteRule ^respublika/?$ /projects/respublika/ [R=301,L]
+
+  # Consolidated Archives, Calls & Categories
+  RewriteRule ^(arts_info|archives\d*|calls?|category/calls)(/.*)?$ /blog/ [R=301,L]
+  RewriteRule ^(article|category/(srecko-horvat|jeremy-hight))(/.*)?$ /texts/ [R=301,L]
+  RewriteRule ^category/intransition/?$ /projects/in-transition-cyprus-2006?redirected=1 [R=301,L]
+  RewriteRule ^category/ideodrome2006/?$ /projects/ideodrome-2006?redirected=1 [R=301,L]
+
+  # About, NAC & Workshops
+  RewriteRule ^about/about-neme/?$ /about/ [R=301,L]
+  RewriteRule ^nac/(neme-arts-centre)?/?$ /about/neme-arts-centre?redirected=1 [R=301,L]
+  RewriteRule ^workshops/?$ /about/workshops?redirected=1 [R=301,L]
+  RewriteRule ^projects/workshops/?$ /about/workshops [R=301,L]
+
+  # Specific Events (Must come BEFORE general events catch-all)
+  RewriteRule ^events/my-name-is-janez-jansa/?$ /projects/improper-names [R=301,L]
+  RewriteRule ^events/cpt-2019/?$ /projects/hosted/cpt-2019 [R=301,L]
+  RewriteRule ^projects/participations/see-you-hear/?$ /projects/hosted/see-you-hear?redirected=1 [R=301,L]
+  RewriteRule ^events/(see-you-hear|sublime-internal-subliminal|the-state)/?$ /projects/hosted/$1?redirected=1 [R=301,L]
+
+  # State Machines Events
+  RewriteRule ^events/(self-as-actor|stateless|diwo-from-the-web-to-the-blockchain|new-imaginaries-for-crypto-design|monitorial-citizen|unbuilding-citizenship|improper-names)/?$ /projects/state-machines/$1?redirected=1 [R=301,L]
+
+  # Through the Roadblocks (TTR) Events
+  RewriteRule ^events/(ttr2-[\w\-]+|through-the-roadblocks(?:-stage-1)?)/?$ /projects/ttr/$1?redirected=1 [R=301,L]
+
+  # General Participations, Projects & Events Catch-alls
+  RewriteRule ^projects/emap/emap/?$ /projects/emap/ [R=301,L]
+  RewriteRule ^participations/?(.*)$ /projects/participations/$1 [R=301,L]
+  RewriteRule ^events/?(.*)$ /projects/$1 [R=301,L]
+
+  # Specific Numeric IDs (Must come BEFORE general numeric catch-all)
+  RewriteRule ^496/27-bienal-de-sao-paulo/?$ https://neme.org [R=301,L]
+  RewriteRule ^1721/pq-2015/?$ /blog/pq-2015?redirected=1 [R=301,L]
+  RewriteRule ^671/flashflood-2007/?$ /blog/flashflood-2007?redirected=1 [R=301,L]
+  RewriteRule ^250/?$ https://neme.org [R=301,L]
+  RewriteRule ^1615/?$ /blog/qed-saturday-12-october-2013?redirected=1 [R=301,L]
+  RewriteRule ^571/preserving-new-media\.html$ /texts/preserving-new-media?redirected=1 [R=301,L]
+  RewriteRule ^1800/differentiating-between-access-interaction-and-participation.*$ /texts/differentiating-between-access-interaction-and-participation?redirected=1 [R=301,L]
+  # RewriteRule ^42/open-city-stepping-in-from-the-edge/?$ /texts/open-city [R=301,L]
+
+  # Numeric ID Catch-all
+  RewriteRule ^(\d+)/([\w\-]+)/?$ /texts/$2?redirected=1 [R=301,L]
+
+  # Specific Blog & Texts Migrations
+  RewriteRule ^blog/newport-beach-film-festival-2009/?$ /blog/nbff-2009?redirected=1 [R=301,L]
+  RewriteRule ^blog/jonas-lund-and-elisa-lasowski/?$ /blog/jonas-lund-and-elisa-lasowski-press?redirected=1 [R=301,L]
+  RewriteRule ^texts/open-city-stepping-in-from-the-edge/?$ /texts/open-city?redirected=1 [R=301,L]
+  RewriteRule ^texts/correlations-of-violence/?$ /blog/correlations-of-violence [R=301,L]
+
+  # Consolidated Texts -> Blog Migrations
+  RewriteRule ^texts/(istanbul-biennial-10-nightcomers|roc-14|qed-saturday-12-october-2013|tive-2008|dok-leipzig-2010|performa-11|lisbon-architecture-triennale|female-shorts|idensitat-07|biacs2|24th-ube-biennale|untitled12th-istanbul-biennial-2011|tampere-xxxviii|facade-window-project|electric-renaissance-2005call|the-united-nations-plaza|1st-athens-video-art-festival-call-for-entries)/?$ /blog/$1?redirected=1 [R=301,L]
+
+  # --- 4. Textpattern CMS Clean URLs ---
+  RewriteRule ^sitemap\.xml$ index.php?s=sitemap [L]
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+) - [PT,L]
+
+  RewriteCond %{REQUEST_URI} !=/favicon.ico
+  RewriteRule ^(.*) index.php
+
+  RewriteCond %{HTTP:Authorization} !^$
+  RewriteRule .* - [E=REMOTE_USER:%{HTTP:Authorization}]
 </IfModule>
-
-
-# SVG
-<IfModule mod_mime.c>
-	AddType image/svg+xml  svg svgz
-	AddEncoding gzip       svgz
-</IfModule>
-
-# RewriteCond %{QUERY_STRING} ^m\=any$- [F]
-# RewriteRule ^ - [F]
-
-
-# This prevents web browsers or spiders from seeing your .htaccess directives:
-
-ServerSignature Off 
-Header unset Server
-
-Options All -Indexes
-
-RewriteCond %{SCRIPT_FILENAME} -d [OR]
-RewriteCond %{SCRIPT_FILENAME} -f
-RewriteRule "(^|/)\." - [F]
-
-<Files .htaccess>
-deny from all
-</Files>
-
-
-<Files config.php> 
-deny from all 
-</Files>
